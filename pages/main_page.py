@@ -3,7 +3,6 @@ import allure
 from locators.main_page_locators import MainPageLocators
 from pages.base_page import BasePage
 from urls import URL_MAIN_PAGE
-from selenium.webdriver.support import expected_conditions
 
 
 class MainPage(BasePage):
@@ -20,5 +19,5 @@ class MainPage(BasePage):
 
     @allure.step('Ждём отрисовки маршрута и получаем количество точек на карте')
     def get_route_points_count(self):
-        self.wait.until(expected_conditions.presence_of_all_elements_located(MainPageLocators.ROUTE_POINT))
-        return len(self.driver.find_elements(*MainPageLocators.ROUTE_POINT))
+        self.wait_for_elements_present(MainPageLocators.ROUTE_POINT)
+        return self.get_elements_count(MainPageLocators.ROUTE_POINT)

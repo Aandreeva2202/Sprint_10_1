@@ -2,7 +2,6 @@ import allure
 
 from locators.route_page_locators import RoutePageLocators
 from pages.base_page import BasePage
-from selenium.webdriver.support import expected_conditions
 
 
 class RoutePage(BasePage):
@@ -37,8 +36,8 @@ class RoutePage(BasePage):
 
     @allure.step('Ждём, пока все типы передвижения станут активны, и получаем их количество')
     def get_enabled_transport_types_count(self):
-        self.wait.until(expected_conditions.invisibility_of_element_located(RoutePageLocators.DISABLED_TRANSPORT_TYPE))
-        return len(self.driver.find_elements(*RoutePageLocators.ENABLED_TRANSPORT_TYPES))
+        self.wait_for_element_invisible(RoutePageLocators.DISABLED_TRANSPORT_TYPE)
+        return self.get_elements_count(RoutePageLocators.ENABLED_TRANSPORT_TYPES)
 
     @allure.step('Нажимаем кнопку «Вызвать такси»')
     def click_call_taxi_button(self):

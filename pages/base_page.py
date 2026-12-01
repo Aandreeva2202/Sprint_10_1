@@ -1,5 +1,4 @@
 from selenium.common.exceptions import ElementClickInterceptedException
-from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -26,9 +25,8 @@ class BasePage:
             # во время анимации панели клик перехватывают соседние элементы
             self.driver.execute_script("arguments[0].click();", element)
 
-    def hover_to_element(self, locator):
-        element = self.find_element_with_wait(locator)
-        ActionChains(self.driver).move_to_element(element).perform()
+    def execute_script(self, script, *args):
+        return self.driver.execute_script(script, *args)
 
     # добавить текст на элемент
     def add_text_to_element(self, locator, text):
@@ -57,6 +55,18 @@ class BasePage:
 
     def wait_for_element_invisible(self, locator):
         self.wait.until(expected_conditions.invisibility_of_element_located(locator))
+
+    # ожидание появления хотя бы одного элемента
+    def wait_for_elements_present(self, locator):
+        self.wait.until(expected_conditions.presence_of_all_elements_located(locator))
+
+    # получение количества найденных элементов
+    def get_elements_count(self, locator):
+        return len(self.driver.find_elements(*locator))
+
+    # проверка, что элемент отсутствует
+    def is_element_absent(self, locator):
+        return not self.driver.find_elements(*locator)
 
     def is_element_displayed(self, locator):
         return self.find_element_with_wait(locator).is_displayed()

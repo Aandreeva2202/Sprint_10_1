@@ -70,4 +70,4 @@ class OrderPage(BasePage):
     @allure.step('Проверяем, что окно заказа закрылось')
     def is_order_window_closed(self):
         self.wait_for_element_invisible(OrderPageLocators.ORDER_WINDOW)
-        return not self.driver.find_elements(*OrderPageLocators.ORDER_WINDOW)
+        return self.is_element_absent(OrderPageLocators.ORDER_WINDOW)

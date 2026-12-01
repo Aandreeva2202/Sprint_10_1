@@ -11,8 +11,7 @@ class TestRouteModes:
         fast_cost = route_page.get_route_cost()
         fast_duration = route_page.get_route_duration()
         route_page.select_mode(MODE_OPTIMAL)
-        assert route_page.get_active_mode() == MODE_OPTIMAL
-        assert (route_page.get_route_cost(), route_page.get_route_duration()) != (fast_cost, fast_duration)
+        assert route_page.get_active_mode() == MODE_OPTIMAL and (route_page.get_route_cost(), route_page.get_route_duration()) != (fast_cost, fast_duration)
 
     @allure.title('В виде маршрута «Свой» становятся активны все типы передвижения')
     def test_own_mode_enables_transport_types(self, built_route, route_page):

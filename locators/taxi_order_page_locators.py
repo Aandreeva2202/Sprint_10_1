@@ -9,7 +9,8 @@ class TaxiOrderPageLocators:
     ACTIVE_TARIFF_TITLES = By.XPATH, ".//div[contains(@class, 'tariff-cards')]//div[contains(@class, 'tcard') and contains(@class, 'active')]//div[@class='tcard-title']"
     TARIFF_PRICE_BY_NAME = By.XPATH, ".//div[contains(@class, 'tcard') and .//div[@class='tcard-title' and text()='{}']]//div[@class='tcard-price']"
     INFO_BUTTON_BY_NAME = By.XPATH, ".//div[contains(@class, 'tcard') and .//div[@class='tcard-title' and text()='{}']]//button[contains(@class, 'tcard-i')]"
-    SHOWN_TARIFF_DESCRIPTION = By.XPATH, ".//div[contains(@class, 'i-floating-tooltip') and contains(@class, 'show')]//div[@class='i-dPrefix']"
+    TARIFF_TOOLTIP_BY_NAME = By.XPATH, ".//div[contains(@class, 'tcard') and .//div[@class='tcard-title' and text()='{}']]//div[contains(@class, 'i-floating-tooltip')]"
+    TARIFF_TOOLTIP_DESCRIPTION_BY_NAME = By.XPATH, ".//div[contains(@class, 'tcard') and .//div[@class='tcard-title' and text()='{}']]//div[contains(@class, 'i-floating-tooltip')]//div[@class='i-dPrefix']"
 
     PHONE_FIELD = By.XPATH, ".//div[@class='np-button' and .//div[text()='Телефон']]"
     PAYMENT_FIELD = By.XPATH, ".//div[contains(@class, 'tariff-picker')]//div[contains(@class, 'pp-button')]"

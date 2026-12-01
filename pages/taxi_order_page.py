@@ -28,11 +28,20 @@ class TaxiOrderPage(BasePage):
 
     @allure.step('Наводим курсор на иконку i тарифа «{name}»')
     def hover_tariff_info_button(self, name):
-        self.hover_to_element(self.format_locators(TaxiOrderPageLocators.INFO_BUTTON_BY_NAME, name))
+        button = self.find_element_with_wait(self.format_locators(TaxiOrderPageLocators.INFO_BUTTON_BY_NAME, name))
+        self.execute_script(
+            "arguments[0].dispatchEvent(new MouseEvent('mouseover', {bubbles: true}));"
+            "arguments[0].dispatchEvent(new MouseEvent('mouseenter', {bubbles: true}));"
+            "arguments[0].dispatchEvent(new MouseEvent('mousemove', {bubbles: true}));",
+            button)
 
-    @allure.step('Получаем описание из всплывающего окна тарифа')
-    def get_shown_tariff_description(self):
-        return self.get_text_from_element(TaxiOrderPageLocators.SHOWN_TARIFF_DESCRIPTION)
+    @allure.step('Проверяем, что у тарифа «{name}» отображается всплывающее окно с описанием')
+    def is_tariff_tooltip_displayed(self, name):
+        return self.is_element_displayed(self.format_locators(TaxiOrderPageLocators.TARIFF_TOOLTIP_BY_NAME, name))
+
+    @allure.step('Получаем описание тарифа «{name}» из всплывающего окна')
+    def get_tariff_description(self, name):
+        return self.get_text_from_element(self.format_locators(TaxiOrderPageLocators.TARIFF_TOOLTIP_DESCRIPTION_BY_NAME, name))
 
     @allure.step('Проверяем, что поле «Телефон» отображается')
     def is_phone_field_displayed(self):
