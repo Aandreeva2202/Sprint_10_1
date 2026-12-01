@@ -19,8 +19,7 @@ class TestTaxiOrderForm:
 
     @allure.title('В форме заказа отображаются все 6 тарифов по ТЗ, один из них активный')
     def test_order_form_shows_all_tariffs_with_one_active(self, taxi_form, taxi_order_page):
-        assert taxi_order_page.get_tariff_names() == TAXI_TARIFFS
-        assert taxi_order_page.get_active_tariff_names() == [TARIFF_WORKING]
+        assert taxi_order_page.get_tariff_names() == TAXI_TARIFFS and taxi_order_page.get_active_tariff_names() == [TARIFF_WORKING]
 
     @allure.title('При наведении на иконку i тарифа отображается всплывающее окно с описанием по ТЗ')
     @pytest.mark.parametrize(
@@ -43,12 +42,9 @@ class TestTaxiOrderForm:
     def test_tariff_tooltip_shows_requirements_description(self, taxi_form, taxi_order_page, tariff_name):
         taxi_order_page.select_tariff(tariff_name)
         taxi_order_page.hover_tariff_info_button(tariff_name)
-        assert taxi_order_page.get_shown_tariff_description() == TARIFF_DESCRIPTIONS[tariff_name]
+        assert (taxi_order_page.is_tariff_tooltip_displayed(tariff_name) and
+                taxi_order_page.get_tariff_description(tariff_name) == TARIFF_DESCRIPTIONS[tariff_name])
 
     @allure.title('Под тарифами отображаются поля Телефон, Способ оплаты, Комментарий водителю, Требования к заказу и кнопка заказа')
-    def test_order_form_displays_order_fields(self, taxi_form, taxi_order_page):
-        assert taxi_order_page.is_phone_field_displayed()
-        assert taxi_order_page.is_payment_field_displayed()
-        assert taxi_order_page.is_comment_field_displayed()
-        assert taxi_order_page.is_requirements_block_displayed()
-        assert taxi_order_page.get_order_button_text() == ORDER_BUTTON_TEXT
+    def test_order_form_displays_order_fields(self, taxi_form, taxi_order_page): 
+        assert taxi_order_page.is_phone_field_displayed() and taxi_order_page.is_payment_field_displayed() and taxi_order_page.is_comment_field_displayed() and taxi_order_page.is_requirements_block_displayed() and taxi_order_page.get_order_button_text() == ORDER_BUTTON_TEXT
